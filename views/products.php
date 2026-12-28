@@ -31,7 +31,7 @@ ob_start();
         $isEditing = isset($aproduct);
         $aproduct = $aproduct ?? [];
         ?>
-        <form action="<?= BASE_URL ?>index.php?url=productcontroller/<?= $isEditing ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
+        <form action="<?= BASE_URL ?>productcontroller/<?= isset($aproduct) ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
             <?php if ($isEditing): ?>
             <input type="hidden" name="original_product_num" value="<?= htmlspecialchars((string)($aproduct['fld_product_num'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
             <?php endif; ?>
@@ -39,6 +39,9 @@ ob_start();
                 <div class="col-md-3">
                     <label for="pid" class="form-label">Product ID <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="product_num" id="pid" type="text" class="form-control" placeholder="Enter Product ID" value="<?= $isEditing ? htmlspecialchars($aproduct['fld_product_num'], ENT_QUOTES, 'UTF-8') : '' ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter the Product ID.
+                    </div>
                 </div>
                 <div class="col-md-3">
                     <label for="name" class="form-label">Name <span class="text-danger" aria-hidden="true">*</span></label>
@@ -60,6 +63,9 @@ ob_start();
                             <option value="<?= htmlspecialchars($brand, ENT_QUOTES, 'UTF-8') ?>" <?= $selectedBrand === $brand ? 'selected' : '' ?>><?= htmlspecialchars($brand, ENT_QUOTES, 'UTF-8') ?></option>
                         <?php endforeach; ?>
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a Brand.
+                    </div>
                 </div>
  
                 <div class="col-md-3">
