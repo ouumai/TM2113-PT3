@@ -9,11 +9,19 @@ class OrderDetailController extends Controller {
         $this->detailModel  = $this->model("orderdetailsmodel");
         $this->orderModel   = $this->model("ordermodel");
         $this->productModel = $this->model("productmodel");
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+    }
+
+    private function flash($message, $context = 'success') {
+        $_SESSION['flash'] = [
+            'message' => $message,
+            'context' => $context
+        ];
     }
  
     public function index($orderNum = null) {
-        if (session_status() === PHP_SESSION_NONE) session_start();
-
         if ($orderNum === null || $orderNum === '') {
             exit;
         }
@@ -23,16 +31,19 @@ class OrderDetailController extends Controller {
             exit;
         }
         $_SESSION['current_order_num'] = $orderNum;
+
+        $flash = $_SESSION['flash'] ?? null;
+        unset($_SESSION['flash']);
+
         $this->view("orderdetails", [
             "order"    => $order,
             "details"  => $this->detailModel->readByOrder($orderNum),
-            "products" => $this->productModel->readAll()
+            "products" => $this->productModel->readAll(),
+            "flash"    => $flash
         ]);
     }
  
     public function save() {
-        if (session_status() === PHP_SESSION_NONE) session_start();
- 
         $data = $_POST;
         $orderNum = $data['order_num'] ?? $_SESSION['current_order_num'] ?? null;
         if ($orderNum === null || $orderNum === '') {
@@ -42,6 +53,7 @@ class OrderDetailController extends Controller {
 
         $_SESSION['current_order_num'] = $orderNum;
         $this->detailModel->create($data);
+        $this->flash('Order detail added successfully.', 'success');
  
         $this->index($orderNum);
     }
@@ -61,8 +73,6 @@ class OrderDetailController extends Controller {
     }
  
     public function update() {
-        if (session_status() === PHP_SESSION_NONE) session_start();
- 
         $data = $_POST;
         $orderNum = $data['order_num'] ?? $_SESSION['current_order_num'] ?? null;
         if ($orderNum === null || $orderNum === '') {
@@ -72,13 +82,12 @@ class OrderDetailController extends Controller {
 
         $_SESSION['current_order_num'] = $orderNum;
         $this->detailModel->update($data);
+        $this->flash('Order detail updated successfully.', 'success');
  
         $this->index($orderNum);
     }
  
     public function delete($id) {
-        if (session_status() === PHP_SESSION_NONE) session_start();
- 
         $detail = $this->detailModel->readById($id);
         if (!$detail) {
             exit;
@@ -86,6 +95,7 @@ class OrderDetailController extends Controller {
         $orderNum = $detail['fld_order_num'];
         $_SESSION['current_order_num'] = $orderNum;
         $this->detailModel->delete($id);
+        $this->flash('Order detail deleted successfully.', 'danger');
  
         $this->index($orderNum);
     }
