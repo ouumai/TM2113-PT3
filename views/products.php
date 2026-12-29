@@ -167,16 +167,6 @@ ob_start();
                 <tbody>
                 <?php if (!empty($products)): ?>
                     <?php foreach ($products as $product): ?>
-                        <?php
-                        $imageName = basename((string) ($product['fld_product_image'] ?? ''));
-                        $imagePath = __DIR__ . '/../images/' . $imageName;
-                        if ($imageName !== '' && !is_file($imagePath)) {
-                            $jpgFallback = pathinfo($imageName, PATHINFO_FILENAME) . '.jpg';
-                            if (is_file(__DIR__ . '/../images/' . $jpgFallback)) {
-                                $imageName = $jpgFallback;
-                            }
-                        }
-                        ?>
                         <tr>
                             <td><?php echo htmlspecialchars($product['fld_product_num']); ?></td>
                             <td><?php echo htmlspecialchars($product['fld_product_name']); ?></td>
@@ -186,19 +176,13 @@ ob_start();
                                 <a href="<?= BASE_URL ?>productcontroller/edit/<?= rawurlencode((string) $product['fld_product_num']) ?>" class="btn btn-sm btn-warning">
                                     <i class="bi bi-pencil"></i>
                                 </a>
-                                <?php if ($imageName !== '' && is_file(__DIR__ . '/../images/' . $imageName)): ?>
-                                    <a href="#" class="btn btn-sm btn-info text-white"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#imageModal"
-                                        data-image="<?= htmlspecialchars($product['fld_product_image'] ?? '') ?>"
-                                        data-product="<?= htmlspecialchars($product['fld_product_num']) ?> - <?= htmlspecialchars($product['fld_product_name']) ?>">
-                                        <i class="bi bi-image"></i>
-                                    </a>
-                                <?php else: ?>
-                                    <button type="button" class="btn btn-sm btn-info text-white" disabled title="Image not found">
-                                        <i class="bi bi-image"></i>
-                                    </button>
-                                <?php endif; ?>
+                                <a href="#" class="btn btn-sm btn-info text-white"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#imageModal"
+                                    data-image="<?= htmlspecialchars($product['fld_product_image'] ?? '') ?>"
+                                    data-product="<?= htmlspecialchars($product['fld_product_num']) ?> - <?= htmlspecialchars($product['fld_product_name']) ?>">
+                                    <i class="bi bi-image"></i>
+                                </a>
                                 <a href="<?= BASE_URL ?>productcontroller/delete/<?= rawurlencode((string) $product['fld_product_num']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure to delete?');">
                                     <i class="bi bi-trash"></i>
                                 </a>
