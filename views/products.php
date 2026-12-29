@@ -46,15 +46,21 @@ ob_start();
                 <div class="col-md-3">
                     <label for="name" class="form-label">Name <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="product_name" id="name" type="text" class="form-control" placeholder="Enter Product Name" value="<?= $isEditing ? htmlspecialchars($aproduct['fld_product_name'], ENT_QUOTES, 'UTF-8') : '' ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter the Product Name.
+                    </div>
                 </div>
                 <div class="col-md-3">
                     <label for="price" class="form-label">Price <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="product_price" id="price" type="number" class="form-control" placeholder="Enter Price" value="<?= $isEditing ? htmlspecialchars($aproduct['fld_product_price'], ENT_QUOTES, 'UTF-8') : '' ?>" required min="0" step="0.01">
+                    <div class="invalid-feedback">
+                        Please enter a valid price (0 or more).
+                    </div>
                 </div>
                 <div class="col-md-3">
                     <label for="brand" class="form-label">Brand <span class="text-danger" aria-hidden="true">*</span></label>
                     <?php
-                    $brands = ['Cervelo', 'Geometric', 'Tecc', 'Nosh'];
+                    $brands = ['Tote-ally', 'Tote-ally Studio', 'KainKita', 'Kanvasia'];
                     $selectedBrand = $aproduct['fld_product_brand'] ?? '';
                     ?>
                     <select name="product_brand" id="brand" class="form-select" required>
@@ -79,6 +85,9 @@ ob_start();
                         <?php foreach ($colors as $color): ?>
                             <option value="<?= htmlspecialchars($color, ENT_QUOTES, 'UTF-8') ?>" <?= $selectedColor === $color ? 'selected' : '' ?>><?= htmlspecialchars($color, ENT_QUOTES, 'UTF-8') ?></option>
                         <?php endforeach; ?>
+                        <div class="invalid-feedback">
+                            Please select a Color.
+                        </div>
                     </select>
                 </div>
  
@@ -93,12 +102,18 @@ ob_start();
                         <?php foreach ($sizes as $size): ?>
                             <option value="<?= htmlspecialchars($size, ENT_QUOTES, 'UTF-8') ?>" <?= $selectedSize === $size ? 'selected' : '' ?>><?= htmlspecialchars($size, ENT_QUOTES, 'UTF-8') ?></option>
                         <?php endforeach; ?>
+                        <div class="invalid-feedback">
+                            Please select a Size.
+                        </div>
                     </select>
                 </div>
                  
                 <div class="col-md-3">
                     <label for="quantity" class="form-label">Quantity <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="product_quantity" id="quantity" type="number" class="form-control" placeholder="Enter Quantity" value="<?= $isEditing ? htmlspecialchars($aproduct['fld_product_quantity'], ENT_QUOTES, 'UTF-8') : '' ?>" required min="0">
+                    <div class="invalid-feedback">
+                        Please enter a quantity (0 or more).
+                    </div>
                 </div>
                 <div class="col-md-3">
                     <label for="product_image" class="form-label">Image</label>
