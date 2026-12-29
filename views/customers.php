@@ -23,7 +23,7 @@ $escape = static fn($value) => htmlspecialchars((string)($value ?? ''), ENT_QUOT
             <div class="col-auto"><span class="badge bg-primary">* Required fields</span></div>
         </div>
         <hr>
-        <form action="<?= BASE_URL ?>index.php?url=customercontroller/<?= $isEditing ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
+        <form action="<?= BASE_URL ?>customercontroller/<?= $isEditing ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
             <?php if ($isEditing): ?>
                 <input type="hidden" name="original_customer_num" value="<?= $escape($customer['fld_customer_num'] ?? '') ?>">
             <?php endif; ?>
@@ -96,8 +96,8 @@ $escape = static fn($value) => htmlspecialchars((string)($value ?? ''), ENT_QUOT
                             <td><?= $escape($row['fld_customer_phone'] ?? '') ?></td>
                             <td><?= $escape($row['fld_customer_register_date'] ?? '') ?></td>
                             <td>
-                                <a href="<?= BASE_URL ?>index.php?url=customercontroller/edit/<?= rawurlencode((string)$row['fld_customer_num']) ?>" class="btn btn-sm btn-warning" aria-label="Edit customer"><i class="bi bi-pencil"></i></a>
-                                <a href="<?= BASE_URL ?>index.php?url=customercontroller/delete/<?= rawurlencode((string)$row['fld_customer_num']) ?>" class="btn btn-sm btn-danger" aria-label="Delete customer" onclick="return confirm('Delete this customer?')"><i class="bi bi-trash"></i></a>
+                                <a href="<?= BASE_URL ?>customercontroller/edit/<?= rawurlencode((string)$row['fld_customer_num']) ?>" class="btn btn-sm btn-warning" aria-label="Edit customer"><i class="bi bi-pencil"></i></a>
+                                <a href="<?= BASE_URL ?>customercontroller/delete/<?= rawurlencode((string)$row['fld_customer_num']) ?>" class="btn btn-sm btn-danger" aria-label="Delete customer" onclick="return confirm('Delete this customer?')"><i class="bi bi-trash"></i></a>
                             </td>
                         </tr>
                     <?php endforeach; else: ?>
@@ -108,6 +108,33 @@ $escape = static fn($value) => htmlspecialchars((string)($value ?? ''), ENT_QUOT
         </div>
     </div>
 </div>
+
+<?php if (!empty($flash)): ?>
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="customerToast" class="toast align-items-center text-bg-<?= htmlspecialchars($flash['context']) ?> border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <?= htmlspecialchars($flash['message']) ?>
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<?php endif; ?>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const toastEl = document.getElementById('customerToast');
+    if (toastEl) {
+        const toast = new bootstrap.Toast(toastEl, {
+            autohide: true,
+            delay: 4000
+        });
+        toast.show();
+    }
+});
+</script>
 
 <?php
 $content = ob_get_clean();
