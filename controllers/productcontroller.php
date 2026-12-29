@@ -25,7 +25,10 @@ class ProductController extends Controller {
         $flash = $_SESSION['flash'] ?? null;
         unset($_SESSION['flash']);
 
-        $this->view("products", ["products" => $records]);
+        $this->view("products", [
+            "products" => $records,
+            "flash" => $flash
+        ]);
     }
 
     public function save() {
@@ -52,7 +55,7 @@ class ProductController extends Controller {
     {
         $data = $_POST;
         $this->model->update($data);
-        
+        $this->flash('Product updated successfully.', 'success');
         $this->index();
     }
 

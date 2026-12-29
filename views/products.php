@@ -31,7 +31,7 @@ ob_start();
         $isEditing = isset($aproduct);
         $aproduct = $aproduct ?? [];
         ?>
-        <form action="<?= BASE_URL ?>productcontroller/<?= isset($aproduct) ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
+        <form action="<?= BASE_URL ?>productcontroller/<?= $isEditing ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
             <?php if ($isEditing): ?>
             <input type="hidden" name="original_product_num" value="<?= htmlspecialchars((string)($aproduct['fld_product_num'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
             <?php endif; ?>
@@ -85,10 +85,10 @@ ob_start();
                         <?php foreach ($colors as $color): ?>
                             <option value="<?= htmlspecialchars($color, ENT_QUOTES, 'UTF-8') ?>" <?= $selectedColor === $color ? 'selected' : '' ?>><?= htmlspecialchars($color, ENT_QUOTES, 'UTF-8') ?></option>
                         <?php endforeach; ?>
-                        <div class="invalid-feedback">
-                            Please select a Color.
-                        </div>
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a Color.
+                    </div>
                 </div>
  
                 <div class="col-md-3">
@@ -102,10 +102,10 @@ ob_start();
                         <?php foreach ($sizes as $size): ?>
                             <option value="<?= htmlspecialchars($size, ENT_QUOTES, 'UTF-8') ?>" <?= $selectedSize === $size ? 'selected' : '' ?>><?= htmlspecialchars($size, ENT_QUOTES, 'UTF-8') ?></option>
                         <?php endforeach; ?>
-                        <div class="invalid-feedback">
-                            Please select a Size.
-                        </div>
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a Size.
+                    </div>
                 </div>
                  
                 <div class="col-md-3">
@@ -141,8 +141,8 @@ ob_start();
         <div class="row align-items-center mb-3">
             <div class="col">
                 <h5 class="mb-0">
-                    <i class="bi bi-pencil-square text-primary me-2"></i>
-                    <?php echo isset($aproduct) ? 'Edit Product' : 'Product Form'; ?>
+                    <i class="bi bi-table text-primary me-2"></i>
+                    Product List
                 </h5>
                 <small class="text-muted">View and manage all products in the inventory</small>
             </div>
@@ -183,7 +183,7 @@ ob_start();
                             <td>$<?php echo number_format((float)$product['fld_product_price'], 2); ?></td>
                             <td><?php echo htmlspecialchars($product['fld_product_brand']); ?></td>
                             <td>
-                                <a href="<?= BASE_URL ?>index.php?url=productcontroller/edit/<?= rawurlencode((string) $product['fld_product_num']) ?>" class="btn btn-sm btn-warning">
+                                <a href="<?= BASE_URL ?>productcontroller/edit/<?= rawurlencode((string) $product['fld_product_num']) ?>" class="btn btn-sm btn-warning">
                                     <i class="bi bi-pencil"></i>
                                 </a>
                                 <?php if ($imageName !== '' && is_file(__DIR__ . '/../images/' . $imageName)): ?>
@@ -199,7 +199,7 @@ ob_start();
                                         <i class="bi bi-image"></i>
                                     </button>
                                 <?php endif; ?>
-                                <a href="<?= BASE_URL ?>index.php?url=productcontroller/delete/<?= rawurlencode((string) $product['fld_product_num']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure to delete?');">
+                                <a href="<?= BASE_URL ?>productcontroller/delete/<?= rawurlencode((string) $product['fld_product_num']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure to delete?');">
                                     <i class="bi bi-trash"></i>
                                 </a>
                             </td>
