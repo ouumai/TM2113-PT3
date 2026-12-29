@@ -31,10 +31,16 @@ $escape = static fn($value) => htmlspecialchars((string)($value ?? ''), ENT_QUOT
                 <div class="col-md-3">
                     <label for="customer_num" class="form-label">Customer ID <span class="text-danger">*</span></label>
                     <input type="text" name="customer_num" id="customer_num" class="form-control" placeholder="Enter Customer ID" value="<?= $isEditing ? $escape($customer['fld_customer_num'] ?? '') : '' ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter a Customer ID.
+                    </div>
                 </div>
                 <div class="col-md-3">
                     <label for="customer_name" class="form-label">Name <span class="text-danger">*</span></label>
                     <input type="text" name="customer_name" id="customer_name" class="form-control" placeholder="Enter Customer Name" value="<?= $isEditing ? $escape($customer['fld_customer_name'] ?? '') : '' ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter a Customer Name.
+                    </div>
                 </div>
                 <div class="col-md-3">
                     <label for="customer_gender" class="form-label">Gender <span class="text-danger">*</span></label>
@@ -45,14 +51,23 @@ $escape = static fn($value) => htmlspecialchars((string)($value ?? ''), ENT_QUOT
                             <option value="<?= $escape($option) ?>" <?= $gender === $option ? 'selected' : '' ?>><?= $escape($option) ?></option>
                         <?php endforeach; ?>
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a Gender.
+                    </div>
                 </div>
                 <div class="col-md-3">
                     <label for="customer_phone" class="form-label">Phone Number <span class="text-danger">*</span></label>
                     <input type="text" name="customer_phone" id="customer_phone" class="form-control" placeholder="Enter Phone Number" value="<?= $isEditing ? $escape($customer['fld_customer_phone'] ?? '') : '' ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter a Phone Number.
+                    </div>
                 </div>
                 <div class="col-md-3">
                     <label for="register_date" class="form-label">Register Date <span class="text-danger">*</span></label>
                     <input type="date" name="register_date" id="register_date" class="form-control" value="<?= $isEditing ? $escape($customer['fld_customer_register_date'] ?? '') : '' ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter a Register Date.
+                    </div>
                 </div>
             </div>
             <hr class="mt-4 mb-3">
