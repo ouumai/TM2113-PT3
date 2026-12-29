@@ -31,18 +31,30 @@ $escape = static fn($value) => htmlspecialchars((string)($value ?? ''), ENT_QUOT
                 <div class="col-md-3">
                     <label for="staff_num" class="form-label">Staff ID <span class="text-danger">*</span></label>
                     <input type="text" name="staff_num" id="staff_num" class="form-control" placeholder="Enter Staff ID" value="<?= $isEditing ? $escape($staff['fld_staff_num'] ?? '') : '' ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter a Staff ID.
+                    </div>
                 </div>
                 <div class="col-md-3">
                     <label for="staff_name" class="form-label">Name <span class="text-danger">*</span></label>
                     <input type="text" name="staff_name" id="staff_name" class="form-control" placeholder="Enter Staff Name" value="<?= $isEditing ? $escape($staff['fld_staff_name'] ?? '') : '' ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter a Staff Name.
+                    </div>
                 </div>
                 <div class="col-md-3">
                     <label for="staff_phone" class="form-label">Phone Number <span class="text-danger">*</span></label>
                     <input type="text" name="staff_phone" id="staff_phone" class="form-control" placeholder="Enter Phone Number" value="<?= $isEditing ? $escape($staff['fld_staff_phone'] ?? '') : '' ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter a Phone Number.
+                    </div>
                 </div>
                 <div class="col-md-3">
                     <label for="staff_email" class="form-label">Email Address <span class="text-danger">*</span></label>
                     <input type="email" name="staff_email" id="staff_email" class="form-control" placeholder="Enter Email Address" value="<?= $isEditing ? $escape($staff['fld_staff_email'] ?? '') : '' ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter an Email Address.
+                    </div>
                 </div>
             </div>
             <hr class="mt-4 mb-3">
